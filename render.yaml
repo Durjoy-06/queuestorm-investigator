@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: queuestorm-investigator
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: "pip install --no-cache-dir -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      # Provide your real Gemini key(s) in the Render dashboard under
+      # "Environment" — NEVER commit .env to git.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY_2
+        sync: false
+      - key: GEMINI_API_KEY_3
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+    healthCheckPath: /health
+    autoDeploy: true
