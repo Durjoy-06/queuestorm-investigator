@@ -19,6 +19,17 @@ sys.stderr.reconfigure(line_buffering=True)
 
 app = FastAPI(title="QueueStorm Investigator")
 
+# Friendly landing page so root URL never returns {"detail":"Not Found"}.
+@app.get("/")
+def read_root():
+    return {
+        "service": "QueueStorm Investigator",
+        "status": "running",
+        "docs": "/docs",
+        "health": "/health",
+        "endpoint": "POST /analyze-ticket",
+    }
+
 # CORS: open for the judge harness and local dev. Tighten in real production.
 app.add_middleware(
     CORSMiddleware,
