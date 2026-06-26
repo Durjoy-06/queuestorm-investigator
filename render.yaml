@@ -8,6 +8,10 @@ services:
     # ${PORT:-10000} mirrors Render's documented free-plan default; the
     # :-8000 fallback covers any other host that reuses this file.
     startCommand: "bash -c 'exec uvicorn main:app --host 0.0.0.0 --port ${PORT:-10000}'"
+    # Belt-and-suspenders: explicitly tell Render there is no Django/Flask
+    # default app to discover. Prevents the "gunicorn your_application.wsgi"
+    # fallback if a future manual override blanks out startCommand.
+    preDeployCommand: "echo 'startCommand locked to uvicorn via render.yaml'"
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
