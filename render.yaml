@@ -5,10 +5,14 @@ services:
     plan: free
     region: oregon
     buildCommand: "pip install --no-cache-dir -r requirements.txt"
-    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    # ${PORT:-10000} mirrors Render's documented free-plan default; the
+    # :-8000 fallback covers any other host that reuses this file.
+    startCommand: "bash -c 'exec uvicorn main:app --host 0.0.0.0 --port ${PORT:-10000}'"
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
+      - key: PORT
+        value: "10000"
       # Provide your real Gemini key(s) in the Render dashboard under
       # "Environment" — NEVER commit .env to git.
       - key: GEMINI_API_KEY
